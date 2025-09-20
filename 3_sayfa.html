@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katılım Formu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('ISTEME.jpg') no-repeat center center fixed;
+            background-size: cover;
+            text-align: center;
+            padding: 40px;
+        }
+        form {
+            margin-top: 250px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        input {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+        }
+        .button {
+            background-color: green;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Katılım Bildirimi</h1>
+    <form action="mailto:tt16052025@gmail.com" method="post" enctype="text/plain">
+        <label>Adınız Soyadınız:</label>
+        <input type="text" name="isim" required>
+        <label>Katılımcı Sayısı:</label>
+        <input type="number" name="kisi" required>
+        <button type="submit" class="button">Gönder</button>
+    </form>
+</body>
+</html>

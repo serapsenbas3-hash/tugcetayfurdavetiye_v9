@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Düğün Bilgileri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d4f8d4;
+            text-align: center;
+            padding: 40px;
+        }
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        #countdown {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function countdown() {
+            var weddingDate = new Date("Oct 4, 2025 19:00:00").getTime();
+            var x = setInterval(function() {
+                var now = new Date().getTime();
+                var distance = weddingDate - now;
+                var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                document.getElementById("countdown").innerHTML = days + "g " + hours + "s "
+                + minutes + "d " + seconds + "sn ";
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("countdown").innerHTML = "Başladı!";
+                }
+            }, 1000);
+        }
+        window.onload = countdown;
+    </script>
+</head>
+<body>
+    <h1>Düğün Bilgileri</h1>
+    <p><b>Adres:</b> Ezo Davet, 33, Denizköşkler, Dr. Sadık Ahmet Cd., 34315 Avcılar/İstanbul</p>
+    <p><b>Tarih:</b> 4 Ekim 2025 Cumartesi</p>
+    <p><b>Saat:</b> 19:00</p>
+    <p><b>Nikah:</b> 19:15</p>
+    <a href="https://www.google.com/maps/place/Ezo+Davet/" target="_blank" class="button">Yol Tarifi</a>
+    <div id="countdown"></div>
+</body>
+</html>
